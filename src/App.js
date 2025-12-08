@@ -1,7 +1,12 @@
-import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
-import Login from './pages/Login';
-import Dashboard from './pages/Dashboard';
-import { useState } from 'react';
+import { BrowserRouter as Router, Routes, Route, Navigate } from "react-router-dom";
+import { useState } from "react";
+
+import Login from "./pages/Login";
+import Layout from "./layout/Layout";
+
+import DashboardHome from "./pages/Dashboard"; 
+import Patients from "./pages/Patients";
+import PatientDetails from "./pages/PatientDetails";
 
 function App() {
   const [isLoggedIn, setIsLoggedIn] = useState(false);
@@ -9,11 +14,25 @@ function App() {
   return (
     <Router>
       <Routes>
+        
+        {/* LOGIN */}
         <Route path="/login" element={<Login setIsLoggedIn={setIsLoggedIn} />} />
+
+        {/* PROTECTED LAYOUT */}
         <Route
-          path="/*"
-          element={isLoggedIn ? <Dashboard /> : <Navigate to="/login" />}
-        />
+          path="/"
+          element={
+            isLoggedIn ? <Layout /> : <Navigate to="/login" />
+          }
+        >
+
+          {/* CHILD ROUTES INSIDE LAYOUT */}
+          <Route index element={<DashboardHome />} />
+          <Route path="patients" element={<Patients />} />
+          <Route path="patients/:id" element={<PatientDetails />} />
+
+        </Route>
+
       </Routes>
     </Router>
   );

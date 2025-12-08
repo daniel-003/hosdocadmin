@@ -1,182 +1,201 @@
+import React from "react";
 import {
-  Box, Typography, Grid, Card, CardContent, Avatar, List, ListItem,
-  ListItemAvatar, ListItemText, Button, Paper
-} from '@mui/material';
+  Box,
+  Typography,
+  Grid,
+  Card,
+  CardContent,
+  Avatar,
+  List,
+  ListItem,
+  ListItemAvatar,
+  ListItemText,
+  Button,
+} from "@mui/material";
 
 import {
-  Dashboard as DashboardIcon,   // ← FIXED (renamed icon)
-  People, CalendarToday, MedicalServices,
-  Settings, KeyboardArrowUp, KeyboardArrowDown,
-  Monitor, Schedule, PersonAdd
-} from '@mui/icons-material';
+  Monitor,
+  Schedule,
+  PersonAdd,
+  KeyboardArrowUp,
+  KeyboardArrowDown,
+} from "@mui/icons-material";
 
 import {
-  BarChart, Bar, XAxis, YAxis, CartesianGrid,
-  Tooltip, ResponsiveContainer
-} from 'recharts';
+  BarChart,
+  Bar,
+  XAxis,
+  YAxis,
+  CartesianGrid,
+  Tooltip,
+  ResponsiveContainer,
+} from "recharts";
 
-
-// ====================== DATA ====================== //
-const monthlyData = [
-  { name: 'Jan', patients: 40 }, { name: 'Feb', patients: 60 },
-  { name: 'Mar', patients: 30 }, { name: 'Apr', patients: 80 },
-  { name: 'May', patients: 50 }, { name: 'Jun', patients: 70 },
+// Demo Data
+const stats = [
+  { label: "New Patients This Week", value: 11, icon: <Monitor /> },
+  { label: "Total Appointments Today", value: 23, icon: <Schedule /> },
+  { label: "Pending Tests Today", value: 51, icon: <PersonAdd /> },
 ];
 
 const appointments = [
-  { name: 'Boomam', role:'Appointment', time: '12am', day:'Deser Day', color:"#32d974", avatar: "/doctor1.png" },
-  { name: 'Boomam', role:'Appointment', time: '16pm', day:'Deser Day', color:"#f9c94e", avatar: "/doctor2.png" },
-  { name: 'Bcomam', role:'Appointment', time: '20pm', day:'Deser Day', color:"#32d974", avatar: "/doctor3.png" },
+  { name: "Boomam", role: "Appointment", time: "12am", color: "#32d974" },
+  { name: "Boomam", role: "Appointment", time: "4pm", color: "#f9c94e" },
+  { name: "Bcomam", role: "Appointment", time: "8pm", color: "#32d974" },
 ];
 
+const monthlyData = [
+  { month: "Feb", patients: 40 },
+  { month: "Mar", patients: 60 },
+  { month: "Apr", patients: 30 },
+  { month: "May", patients: 80 },
+  { month: "Jun", patients: 70 },
+];
 
-// ====================== MAIN UI ====================== //
 export default function Dashboard() {
   return (
-    <Box sx={{ display:'flex', bgcolor:'#f5f7fa', minHeight:'100vh' }}>
+    <Box sx={{ p: 4, width: "100%" }}>
+      {/* Title */}
+      <Typography variant="h4" fontWeight="bold" mb={3}>
+        Welcome Back, Admin!
+      </Typography>
 
-      {/* ================= SIDEBAR ================= */}
-      <Box sx={{
-        width:260, bgcolor:"white", p:3, borderRight:"1px solid #e5e5e5",
-        display:"flex", flexDirection:"column", gap:3
-      }}>
-        <Typography variant="h5" fontWeight="bold" sx={{mb:3, display:'flex', alignItems:'center', gap:1}}>
-          <Avatar sx={{bgcolor:"#0d47a1"}} /> Hashboard
-        </Typography>
-
-        {[
-          {icon:<DashboardIcon/>, text:"Dashboard", active:true},
-          {icon:<People/>, text:"Patients"},
-          {icon:<CalendarToday/>, text:"Appointments"},
-          {icon:<MedicalServices/>, text:"Doctors"},
-          {icon:<Settings/>, text:"Settings"},
-        ].map(item => (
-          <Box key={item.text} sx={{
-            display:'flex',alignItems:"center",gap:2,p:1.4,borderRadius:2,
-            bgcolor:item.active ? "#0d47a1" : "transparent",
-            color:item.active ? "white":"#333",
-            cursor:"pointer",
-            "&:hover":{ bgcolor:item.active ? "#08306b":"#e9f1ff"}
-          }}>
-            {item.icon}<Typography>{item.text}</Typography>
-          </Box>
-        ))}
-
-        {/* Gender Distribution */}
-        <Paper sx={{p:3, mt:"auto", borderRadius:4, bgcolor:"#e8f2ff"}}>
-          <Typography fontWeight="bold">Gender Statistics</Typography>
-          <Box sx={{mt:2}}>
-            {[
-              ["Male", "60%"],
-              ["Female","35%"],
-              ["Others","5%"],
-            ].map(([g,v])=>(
-              <Box key={g} sx={{display:"flex",justifyContent:"space-between",my:1}}>
-                <Typography>{g}</Typography>
-                <Typography fontWeight="bold" color="#0d47a1">{v}</Typography>
-              </Box>
-            ))}
-          </Box>
-        </Paper>
+      {/* API Warning */}
+      <Box
+        sx={{
+          bgcolor: "#fff4e5",
+          p: 2,
+          borderRadius: 2,
+          border: "1px solid #ffe1b3",
+          mb: 3,
+          fontSize: "15px",
+        }}
+      >
+        ⚠ Backend not found — using demo data
       </Box>
 
-
-
-      {/* ================= MAIN CONTENT ================= */}
-      <Box sx={{flex:1,p:4}}>
-        
-        <Typography variant="h4" fontWeight="bold" mb={4}>
-          Welcome Back, Admin!
-        </Typography>
-
-
-        {/* ====== TOP STATS CARDS ====== */}
-        <Grid container spacing={3} mb={4}>
-          {[
-            {label:"New Patients This Week",value:11,icon:<Monitor/>},
-            {label:"Total Appointments",value:23,icon:<Schedule/>},
-            {label:"Pending Tests",value:51,icon:<PersonAdd/>},
-          ].map((stat,i)=>(
-            <Grid item xs={12} md={4} key={i}>
-              <Card sx={{ borderRadius:4, p:2, boxShadow:"0 4px 20px rgba(0,0,0,0.05)" }}>
-                <CardContent sx={{display:"flex", justifyContent:"space-between", alignItems:"center"}}>
-                  
-                  <Box>
-                    <Typography sx={{color:"gray", fontSize:14}}>{stat.label}</Typography>
-                    <Typography sx={{fontSize:32, fontWeight:"bold"}}>{stat.value}</Typography>
-                  </Box>
-
-                  <Avatar sx={{bgcolor:"#0d47a1", width:46,height:46}}>
-                    {stat.icon}
-                  </Avatar>
-
-                </CardContent>
-              </Card>
-            </Grid>
-          ))}
-        </Grid>
-
-
-
-        <Grid container spacing={3}>
-
-          {/* ====== UPCOMING APPOINTMENTS ====== */}
-          <Grid item xs={12} md={6}>
-            <Card sx={{p:3,borderRadius:4}}>
-              <Typography variant="h6" fontWeight="bold">Upcoming Uures</Typography>
-
-              <Box sx={{display:"flex",justifyContent:"space-between",mt:1}}>
-                <Typography color="gray">Overview</Typography>
+      {/* Top Stats Cards */}
+      <Grid container spacing={3} mb={4}>
+        {stats.map((item, index) => (
+          <Grid item xs={12} md={4} key={index}>
+            <Card
+              sx={{
+                borderRadius: 4,
+                boxShadow: "0 4px 20px rgba(0,0,0,0.05)",
+              }}
+            >
+              <CardContent
+                sx={{
+                  display: "flex",
+                  justifyContent: "space-between",
+                  alignItems: "center",
+                  minHeight: 140,
+                }}
+              >
                 <Box>
-                  <Avatar sx={{bgcolor:"#e9edff",mr:1, cursor:'pointer'}}><KeyboardArrowUp/></Avatar>
-                  <Avatar sx={{bgcolor:"#e9edff",cursor:'pointer'}}><KeyboardArrowDown/></Avatar>
+                  <Typography color="gray" fontSize={15}>
+                    {item.label}
+                  </Typography>
+                  <Typography fontSize={36} fontWeight="bold">
+                    {item.value}
+                  </Typography>
                 </Box>
-              </Box>
 
-              <List sx={{mt:2}}>
-                {appointments.map((a,i)=>(
-                  <ListItem key={i} sx={{
-                    bgcolor:"#f8f9ff",p:2,borderRadius:3,mb:1,
-                    display:"flex",alignItems:"center",gap:2
-                  }}>
-                    <ListItemAvatar>
-                      <Avatar src={a.avatar}/>
-                    </ListItemAvatar>
-                    <ListItemText primary={a.name} secondary={`${a.role} • ${a.time}`} />
-                    <Button variant="contained" sx={{
-                      bgcolor:a.color,textTransform:"none",
-                      px:3,borderRadius:2,fontWeight:"bold"
-                    }}>
-                      View
-                    </Button>
-                  </ListItem>
-                ))}
-              </List>
+                <Avatar
+                  sx={{
+                    bgcolor: "#0d47a1",
+                    width: 56,
+                    height: 56,
+                  }}
+                >
+                  {item.icon}
+                </Avatar>
+              </CardContent>
             </Card>
           </Grid>
+        ))}
+      </Grid>
 
+      {/* Bottom Section */}
+      <Grid container spacing={3}>
+        {/* Upcoming Hours */}
+        <Grid item xs={12} md={7}>
+          <Card sx={{ p: 3, borderRadius: 4 }}>
+            <Typography variant="h6" fontWeight="bold">
+              Upcoming Hours
+            </Typography>
+            <Typography color="gray" sx={{ mb: 2 }}>
+              Overview
+            </Typography>
 
+            {/* Up & Down Buttons */}
+            <Box sx={{ display: "flex", gap: 1, mb: 2 }}>
+              <Avatar sx={{ bgcolor: "#e9edff", cursor: "pointer" }}>
+                <KeyboardArrowUp />
+              </Avatar>
+              <Avatar sx={{ bgcolor: "#e9edff", cursor: "pointer" }}>
+                <KeyboardArrowDown />
+              </Avatar>
+            </Box>
 
-          {/* ====== CHART ====== */}
-          <Grid item xs={12} md={6}>
-            <Card sx={{p:3,borderRadius:4,height:380}}>
-              <Typography variant="h6" fontWeight="bold">Monthly Patient Intake</Typography>
+            <List>
+              {appointments.map((appt, index) => (
+                <ListItem
+                  key={index}
+                  sx={{
+                    bgcolor: "#f8f9ff",
+                    borderRadius: 3,
+                    mb: 1,
+                    py: 2,
+                  }}
+                >
+                  <ListItemAvatar>
+                    <Avatar sx={{ bgcolor: "#d8e0ff" }}>
+                      {appt.name.charAt(0)}
+                    </Avatar>
+                  </ListItemAvatar>
 
-              <ResponsiveContainer width="100%" height="80%">
-                <BarChart data={monthlyData}>
-                  <CartesianGrid strokeDasharray="3 3" opacity={0.2}/>
-                  <XAxis dataKey="name" />
-                  <YAxis />
-                  <Tooltip />
-                  <Bar dataKey="patients" fill="#0d47a1" radius={[10,10,0,0]}/>
-                </BarChart>
-              </ResponsiveContainer>
-            </Card>
-          </Grid>
+                  <ListItemText
+                    primary={appt.name}
+                    secondary={`${appt.role} • ${appt.time}`}
+                  />
 
+                  <Button
+                    variant="contained"
+                    sx={{
+                      bgcolor: appt.color,
+                      px: 3,
+                      fontWeight: "bold",
+                      textTransform: "none",
+                    }}
+                  >
+                    View
+                  </Button>
+                </ListItem>
+              ))}
+            </List>
+          </Card>
         </Grid>
-      </Box>
+
+        {/* Chart */}
+        <Grid item xs={12} md={5}>
+          <Card sx={{ p: 3, borderRadius: 4 }}>
+            <Typography variant="h6" fontWeight="bold">
+              Monthly Patient Intake
+            </Typography>
+
+            <ResponsiveContainer width="100%" height={300}>
+              <BarChart data={monthlyData}>
+                <CartesianGrid strokeDasharray="3 3" opacity={0.4} />
+                <XAxis dataKey="month" />
+                <YAxis />
+                <Tooltip />
+                <Bar dataKey="patients" fill="#0d47a1" radius={[10, 10, 0, 0]} />
+              </BarChart>
+            </ResponsiveContainer>
+          </Card>
+        </Grid>
+      </Grid>
     </Box>
   );
 }
-//testing for  the git 
